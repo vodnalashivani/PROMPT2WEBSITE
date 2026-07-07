@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt2Website - Build with AI</title>
+    <style>
+      :root {
+        --bg-light: #ffffff;
+        --bg-dark: #050505;
+        --text-light: #1f2937;
+        --text-dark: #ffffff;
+      }
+
+      html {
+        background-color: var(--bg-light);
+        color: var(--text-light);
+      }
+
+      html.dark {
+        background-color: var(--bg-dark);
+        color: var(--text-dark);
+      }
+
+      body {
+        background-color: inherit;
+        color: inherit;
+      }
+    </style>
+    <script>
+      // Apply theme immediately before React renders to prevent flash
+      (function () {
+        const savedTheme = localStorage.getItem("theme");
+        const theme =
+          savedTheme ||
+          (window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      })();
+    </script>
+  </head>
+  <body
+    class="bg-white dark:bg-black text-gray-900 dark:text-white transition-colors duration-300"
+  >
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
